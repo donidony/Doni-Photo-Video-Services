@@ -52,10 +52,15 @@ header{height:54px;font-size:13px}.brand{font-size:14px}
 dialog{width:100%;padding:0 8px}.controls{font-size:12px;gap:4px}
 footer{margin-top:52px}
 }
-</style></head>
+</style><link rel="stylesheet" href="music.css">
+<script defer src="music.js"></script>
+</head>
 <body>
 <header><a class="brand" href="./">Doni Photo &amp; Video</a>
-<nav><a href="./#work">Work</a><a href="video.html" aria-current="page">Video</a><a href="mailto:romadhonyefendi@gmail.com">Contact</a></nav></header>
+<nav><a href="./#work">Work</a><a href="video.html" aria-current="page">Video</a><a href="contact.html">Contact</a><button type="button" id="sound" aria-label="Play On Melancholy Hill by Gorillaz" title="On Melancholy Hill · Gorillaz" aria-controls="song" aria-expanded="false"><span id="soundIcon" aria-hidden="true">▶</span><span class="musicName">Music</span></button></nav></header>
+<div id="song" hidden>
+<div class="songLine"><a href="https://open.spotify.com/track/0q6LuUqGLUiCPP1cbdwFs3" target="_blank" rel="noopener">On Melancholy Hill · Gorillaz ↗</a><button type="button" aria-label="Hide music player">×</button></div>
+<div id="embed"></div></div>
 <main><h1>Films by Romadhony Effendi</h1>
 <div class="filters" role="group" aria-label="Filter by project type"><button aria-pressed="true">All films</button><button aria-pressed="false">Mountain journeys</button><button aria-pressed="false">Client work</button><button aria-pressed="false">In the field</button><button aria-pressed="false">Opening sequences</button></div>
 <div class="cards">
@@ -178,6 +183,7 @@ function play(index){
  document.getElementById('name').textContent=frame.title;
  const direct=document.getElementById('direct');
  direct.href=link.href;direct.textContent=link.textContent;
+ window.dispatchEvent(new Event('filmstart'));
  if(!modal.open)modal.showModal();
  screenBox.replaceChildren(frame);
 }

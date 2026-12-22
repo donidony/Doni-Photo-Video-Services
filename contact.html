@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Doni Photo &amp; Video</title>
+<meta name="description" content="Get in touch with Romadhony Effendi about photography, video projects and availability.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--muted:#aaa9a5;--pad:2vw}
+body{margin:0;padding:0 var(--pad);background:#101010;color:#efeeeb;font:14px/1.45 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.02em}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+header,nav,.method{display:flex;align-items:center;justify-content:space-between}
+header{height:58px;position:sticky;top:0;background:#101010;z-index:5}
+.brand{font-weight:500;letter-spacing:-.035em;font-size:15px}
+nav{gap:clamp(16px,2.4vw,48px);color:var(--muted)}
+nav a:hover,nav [aria-current]{color:white}
+main{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:7vw;padding-bottom:var(--pad)}
+img{display:block;width:100%;height:calc(100svh - 58px - var(--pad));min-height:520px;object-fit:cover}
+section{padding:42px 0;max-width:560px;margin-right:4vw}
+h1{font-size:clamp(46px,6.1vw,106px);line-height:1;letter-spacing:-.065em;font-weight:400;margin:16px 0 24px}
+p{font-size:clamp(16px,1.3vw,21px);line-height:1.55;max-width:36ch;color:#c0bfbc;margin:0 0 clamp(32px,5vw,75px)}
+small{display:block;font-size:14px;color:var(--muted);letter-spacing:-.01em}
+.method{border-top:1px solid #444;font-size:clamp(20px,2.1vw,34px);letter-spacing:-.035em;padding:19px 0;gap:8px}
+.method{border-bottom:1px solid #444}
+.method small{margin-bottom:4px}
+.method span{overflow-wrap:anywhere}
+.method b{font-weight:400;transition:transform .2s}
+.method:hover b{transform:translate(3px,-3px)}
+@media(max-width:760px){
+:root{--pad:3vw}
+header{height:54px;font-size:13px}.brand{font-size:14px}
+main{display:flex;flex-direction:column;gap:0;align-items:stretch}
+img{min-height:0;height:clamp(145px,26svh,290px);object-position:50% 52%}
+section{padding:28px 2vw;margin:0;max-width:none}
+h1{margin:10px 0 16px}p{margin-bottom:25px}
+.method{padding:14px 0}
+}
+</style>
+<link rel="stylesheet" href="music.css">
+<script defer src="music.js"></script>
+</head>
+<body>
+<header><a class="brand" href="./">Doni Photo &amp; Video</a>
+<nav><a href="./#work">Work</a><a href="video.html">Video</a><a href="contact.html" aria-current="page">Contact</a><button type="button" id="sound" aria-label="Play On Melancholy Hill by Gorillaz" title="On Melancholy Hill · Gorillaz" aria-controls="song" aria-expanded="false"><span id="soundIcon" aria-hidden="true">▶</span><span class="musicName">Music</span></button></nav></header>
+<div id="song" hidden>
+<div class="songLine"><a href="https://open.spotify.com/track/0q6LuUqGLUiCPP1cbdwFs3" target="_blank" rel="noopener">On Melancholy Hill · Gorillaz ↗</a><button type="button" aria-label="Hide music player">×</button></div>
+<div id="embed"></div></div>
+<main>
+<img src="images/169.jpg" alt="A palm tree in the morning light over green fields">
+<section>
+<small>Romadhony Effendi · Vienna, Austria</small>
+<h1>Get in touch</h1>
+<p>Tell me a little about your shoot. If you have a date and location in mind, include those too so I can check my availability.</p>
+<a class="method" href="mailto:romadhonyefendi@gmail.com"><span><small>Email</small>romadhonyefendi@gmail.com</span><b aria-hidden="true">↗</b></a>
+<button id="copy" type="button" aria-live="polite">Copy email address</button>
+<script>
+const copy=document.getElementById('copy');
+copy.onclick=async()=>{
+ const email=document.querySelector('.method').href.slice(7);
+ try{await navigator.clipboard.writeText(email);copy.textContent='Email copied'}
+ catch{const range=document.createRange();range.selectNodeContents(document.querySelector('.method span').lastChild);
+ const selection=getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent='Address selected · Copy to clipboard manually'}
+ setTimeout(()=>copy.textContent='Copy email address',3500);
+};
+</script>
+</section></main>
+</body></html>

@@ -63,10 +63,15 @@ h1{font-size:clamp(17px,5vw,23px);margin:0}#counter{white-space:nowrap}#counter{
 .numbers,aside>a{display:none}
 }
 </style>
+<link rel="stylesheet" href="music.css">
+<script defer src="music.js"></script>
 </head>
 <body>
 <header><a class="brand" href="#work">Doni Photo &amp; Video</a>
-<nav><a href="#work">Work</a><a href="video.html">Video</a><a href="mailto:romadhonyefendi@gmail.com">Contact</a></nav></header>
+<nav><a href="#work">Work</a><a href="video.html">Video</a><a href="contact.html">Contact</a><button type="button" id="sound" aria-label="Play On Melancholy Hill by Gorillaz" title="On Melancholy Hill · Gorillaz" aria-controls="song" aria-expanded="false"><span id="soundIcon" aria-hidden="true">▶</span><span class="musicName">Music</span></button></nav></header>
+<div id="song" hidden>
+<div class="songLine"><a href="https://open.spotify.com/track/0q6LuUqGLUiCPP1cbdwFs3" target="_blank" rel="noopener">On Melancholy Hill · Gorillaz ↗</a><button type="button" aria-label="Hide music player">×</button></div>
+<div id="embed"></div></div>
 <main id="home">
 <div id="grid"></div>
 <section class="series"><h2>Series</h2><div id="list"></div></section>
