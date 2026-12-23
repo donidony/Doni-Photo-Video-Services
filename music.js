@@ -15,7 +15,7 @@
     <div class="arrival">
      <div class="signature">
       <div class="discipline">Photography &amp; Film</div>
-      <div id="welcomeName">Romadhony<br><i>Effendi</i></div>
+      <div id="welcomeName">Doni</div>
       <div class="choices">
        <button type="button" autofocus><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 9v2m4-6v10M10 2v16m4-12v8m4-6v4"/></svg>Enter with music</button>
        <button type="button">Enter without music</button>
