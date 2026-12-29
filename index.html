@@ -78,7 +78,7 @@ h1{font-size:clamp(17px,5vw,23px);margin:0}#counter{white-space:nowrap}#counter{
 <main id="home">
 <div id="grid"></div>
 <section class="series"><h2>Series</h2><div id="list"></div></section>
-<footer><span>55 images in 5 series</span><a href="mailto:romadhonyefendi@gmail.com">romadhonyefendi@gmail.com</a><span>© 2026 Doni</span></footer>
+<footer><span>56 images in 5 series</span><a href="mailto:romadhonyefendi@gmail.com">romadhonyefendi@gmail.com</a><span>© 2026 Doni</span></footer>
 </main>
 <main id="viewer" class="viewer" hidden>
 <aside><span class="dim" id="number"></span><h1 id="title"></h1><div id="counter" aria-live="polite"></div><div class="numbers" id="numbers"></div><a class="dim" href="#work">Overview</a></aside>
@@ -89,11 +89,17 @@ const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
 // The image IDs in each collection follow the source folders. Preview order is independent.
 const sets=[
  {"name": "Portraits", "slug": "portraits", "ids": [46, 49, 52, 64, 70, 47, 48, 50, 51, 55, 68, 71], "covers": [46, 47, 48, 50, 49, 64, 71, 70]},
- {"name": "Landscapes", "slug": "landscapes", "ids": [170, 1, 7, 4, 8, 13, 14, 2, 162, 163, 167, 169, 172, 174], "covers": [170, 169, 1, 167, 7, 14, 163, 162]},
+ {"name": "Landscapes", "slug": "landscapes", "ids": [170, 1, 7, 4, 8, 13, 14, 2, 162, 163, 167, 169, 172, 174, 10], "covers": [170, 8, 10, 14, 169, 1, 162]},
  {"name": "Ocean Kolektiv · The Yoga Barn, Ubud, Bali", "slug": "ubud", "ids": [28, 17, 18, 21, 23, 25, 33, 35, 36, 39, 42, 44], "covers": [28, 17, 23, 25, 35, 33]},
  {"name": "Products", "slug": "products", "ids": [94, 82, 88, 95, 79, 90, 97, 168], "covers": [94, 82, 88, 95, 90]},
  {"name": "Video Stills", "slug": "film", "ids": [100, 134, 135, 126, 130, 132, 137, 140, 143], "covers": [100, 134, 135]}
 ];
+const captions={
+ 8:'Sunlit Hallstatt reflected in the lake beneath the mountains',
+ 10:'A cobbled lane between sunlit houses leads down to the lake',
+ 14:'A lone hiker silhouetted against a misty golden ridge',
+ 174:'Fishing boat on the horizon beyond dark rocks in golden light'
+};
 const link=(s,i=0)=>'#'+s.slug+'/'+(i+1);
 sets.forEach((s,j)=>{
  const heading=document.createElement('a');
@@ -108,9 +114,9 @@ sets.forEach((s,j)=>{
    const i=s.ids.indexOf(id);
    const a=document.createElement('a');
    a.href=link(s,i);
-   const size=[46,170].includes(id)?'big':[47,162,90].includes(id)?'wide':'';
+   const size=[46,170].includes(id)?'big':[47,8,162,90].includes(id)?'wide':'';
    a.className='tile '+size;
-   a.innerHTML='<img '+(j>1?'loading="lazy" ':'')+'src="covers/'+id+'.jpg" alt="'+s.name+' — '+pad(i+1)+'">';
+   a.innerHTML='<img '+(j>1?'loading="lazy" ':'')+'src="covers/'+id+'.jpg" alt="'+(captions[id]||s.name+' — '+pad(i+1))+'">';
    row.append(a);
  });
  $('list').insertAdjacentHTML('beforeend','<a class="line" href="'+link(s)+'"><small>'+pad(j+1)+'</small>'+s.name+'<span>↗</span></a>');
@@ -137,7 +143,7 @@ function render(){
  current=s;
  [...$('numbers').children].forEach((a,k)=>k===index?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
  $('counter').textContent=pad(index+1)+' / '+count;
- $('frame').src='images/'+s.ids[index]+'.jpg';$('frame').alt=s.ids[index]===174?'Fishing boat on the horizon beyond dark rocks in golden light':s.name+' — '+pad(index+1);
+ $('frame').src='images/'+s.ids[index]+'.jpg';$('frame').alt=captions[s.ids[index]]||s.name+' — '+pad(index+1);
  const preload=new Image();preload.src='images/'+s.ids[(index+1)%count]+'.jpg';
 }
 function step(d){const len=current.ids.length;location.replace(link(current,(index+d+len)%len))}
