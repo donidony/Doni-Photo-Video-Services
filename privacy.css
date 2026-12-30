@@ -1,0 +1,20 @@
+header .brand{font-weight:600;letter-spacing:.085em;font-size:14px;text-transform:uppercase}
+@media(max-width:420px){header .brand{font-size:12px;letter-spacing:.04em}header nav{gap:12px;font-size:12px}}
+#notice,#preferences,.mediaChoice{font:14px/1.5 "Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-align:left;background:#191918;color:#efeeeb;border:1px solid #444;padding:20px}
+#notice{position:fixed;z-index:20;bottom:16px;right:var(--pad);width:min(410px,94vw);max-height:85dvh;overflow:auto;box-shadow:0 6px 32px #0007}
+#preferences{width:min(480px,94vw);max-width:94vw;max-height:88dvh;margin:auto;padding:24px}
+#preferences::backdrop{background:#000b}
+#notice strong,#preferences strong,.mediaChoice strong{display:block;font-weight:500;font-size:18px;letter-spacing:-.03em}
+#notice p,#preferences p,.mediaChoice p{font-size:14px;line-height:1.5;margin:8px 0 16px;max-width:none;color:#c5c4c0;letter-spacing:0}
+#preferences label{display:flex;align-items:flex-start;gap:10px;padding:14px 0;border-top:1px solid #424242}
+#preferences input{width:18px;height:18px;flex-shrink:0;accent-color:#efeeeb}
+#preferences a,.privacyLink,.privacyLink:hover{text-decoration:underline;text-underline-offset:3px}
+#preferences .privacyLink{float:right}
+.privacyActions{display:flex;gap:8px;flex-wrap:wrap}
+.privacyActions button,.mediaChoice button{background:transparent;color:inherit;font:inherit;border:1px solid #8a8985;border-radius:4px;padding:10px 12px;cursor:pointer;flex:1}
+.privacyActions button:hover,.mediaChoice button:hover{background:#efeeeb;color:#101010}
+.privacyLink{background:none;color:inherit;cursor:pointer;border:0;padding:8px 0;font:inherit}
+#notice .privacyLink{margin-top:5px;padding-bottom:0}
+.mediaChoice{max-width:480px;margin:6vh auto}
+.method+.method{border-top:0}
+.method .dot{display:inline-block;width:8px;height:8px;background:#7ed9a2;border-radius:50%;margin-right:8px}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doni — Photo &amp; Video Services</title>
+<title>Mayang Visuals — Photography &amp; Film · Vienna, Austria</title>
 <meta name="description" content="Photography and film by Doni. Explore portraits, landscapes, Ocean Kolektiv at The Yoga Barn in Ubud, product photography and film stills.">
 <style>
 *{box-sizing:border-box}
@@ -71,14 +71,16 @@ h1{font-size:clamp(17px,5vw,23px);margin:0}#counter{white-space:nowrap}#counter{
 .visits div a:last-child{text-decoration:underline;text-underline-offset:3px}
 </style>
 
+<link rel="stylesheet" href="privacy.css">
+<script defer src="privacy.js"></script>
 </head>
 <body>
-<header><a class="brand" href="#work">Doni Photo &amp; Video</a>
+<header><a class="brand" href="#work">Mayang Visuals</a>
 <nav><a href="#work">Work</a><a href="video.html">Video</a><a href="contact.html">Contact</a></nav></header>
 <main id="home">
 <div id="grid"></div>
 <section class="series"><h2>Series</h2><div id="list"></div></section>
-<footer><span>58 images in 5 series</span><a href="mailto:romadhonyefendi@gmail.com">romadhonyefendi@gmail.com</a><span>© 2026 Doni</span></footer>
+<footer><span>58 images in 5 series</span><a href="mailto:romadhonyefendi@gmail.com">romadhonyefendi@gmail.com</a><a href="https://wa.me/4367763166700" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><span>© 2026 Mayang Visuals</span></footer>
 </main>
 <main id="viewer" class="viewer" hidden>
 <aside><span class="dim" id="number"></span><h1 id="title"></h1><div id="counter" aria-live="polite"></div><div class="numbers" id="numbers"></div><a class="dim" href="#work">Overview</a></aside>
@@ -130,14 +132,14 @@ function render(){
  const j=sets.findIndex(s=>s.slug===slug),s=sets[j];
 
  if(!s){
- $('home').hidden=false;$('viewer').hidden=true;document.title='Doni — Photo & Video Services';
+ $('home').hidden=false;$('viewer').hidden=true;document.title='Mayang Visuals — Photography & Film · Vienna, Austria';
  scrollTo(0,current?scrollPos:0);current=null;return;
  }
  if(!current){scrollPos=scrollY;$('home').hidden=true;$('viewer').hidden=false;scrollTo(0,0)}
  const count=s.ids.length;
  index=Math.min(count,Math.max(1,parseInt(n)||1))-1;
  if(current!==s){
- $('title').textContent=s.name;document.title=s.name+' — Doni';
+ $('title').textContent=s.name;document.title=s.name+' — Mayang Visuals';
  $('number').textContent=pad(j+1);
  $('numbers').innerHTML=s.ids.map((_,k)=>'<a href="'+link(s,k)+'">'+pad(k+1)+'</a>').join('');
  const next=sets[(j+1)%sets.length];$('nextSeries').href=link(next);$('nextSeries').textContent=next.name+' ↗';
@@ -161,6 +163,21 @@ addEventListener('hashchange',render);render();
 <div class="visits" role="region" aria-label="Portfolio visitors">
 <div><a href="https://info.flagcounter.com/XHtz" target="_blank" rel="noopener noreferrer">Visitors by country ↗</a>
 <a href="https://s05.flagcounter.com/privacy.html" target="_blank" rel="noopener noreferrer">How Flag Counter counts visits</a></div>
-<a href="https://info.flagcounter.com/XHtz"><img src="https://s05.flagcounter.com/count/XHtz/bg_101010/txt_C5C4C0/border_101010/columns_3/maxflags_6/viewers_0/labels_1/pageviews_1/flags_0/percent_0/" alt="Flag Counter" border="0"></a>
+<button type="button" class="privacyLink" data-privacy="open">Privacy &amp; cookies</button>
+<template id="counterTemplate"><a href="https://info.flagcounter.com/XHtz"><img src="https://s05.flagcounter.com/count/XHtz/bg_101010/txt_C5C4C0/border_101010/columns_3/maxflags_6/viewers_0/labels_1/pageviews_1/flags_0/percent_0/" alt="Flag Counter" border="0"></a></template><div id="stats"></div>
 </div>
+<div id="notice" hidden role="region" aria-label="Cookie choices">
+<strong>Privacy &amp; cookies</strong>
+<p>One cookie remembers your choice. With permission, Flag Counter counts visits by country and Google can load players when you select a film.</p>
+<div class="privacyActions"><button data-privacy="00">Essential only</button><button data-privacy="11">Allow all</button></div>
+<button class="privacyLink" data-privacy="open">Choose settings</button></div>
+<dialog id="preferences" aria-labelledby="prefTitle">
+<button class="privacyLink" onclick="this.closest('dialog').close()">Close</button>
+<strong id="prefTitle">Privacy &amp; cookies</strong>
+<p>Mayang Visuals stores your choices for 180 days in a cookie called mayang_privacy_v1. You can change them here at any time. Our website host receives your IP address to deliver the site.</p>
+<label><input id="statistics" type="checkbox"><span>Visitor statistics<br>Flag Counter receives your IP address to estimate your country and display public totals. <a href="https://s05.flagcounter.com/privacy.html" target="_blank" rel="noreferrer">Flag Counter privacy</a></span></label>
+<label><input id="media" type="checkbox"><span>Embedded films<br>When you open a film, YouTube or Google Drive receives your IP address and may use cookies or device storage. You can also allow one film at a time. <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google privacy</a></span></label>
+<p>WhatsApp opens only when you follow its link. For privacy requests, <a href="mailto:romadhonyefendi@gmail.com">email Doni</a>.</p>
+<div class="privacyActions"><button data-privacy="00">Essential only</button><button data-privacy="save">Save choices</button></div>
+</dialog>
 </body></html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact — Doni Photo &amp; Video</title>
+<title>Contact — Mayang Visuals</title>
 <meta name="description" content="Get in touch with Romadhony Effendi about photography, video projects and availability.">
 <style>
 *{box-sizing:border-box}
@@ -47,17 +47,20 @@ h1{margin:10px 0 16px}p{margin-bottom:25px}
 #copy:hover{color:white}
 </style>
 
+<link rel="stylesheet" href="privacy.css">
+<script defer src="privacy.js"></script>
 </head>
 <body>
-<header><a class="brand" href="./">Doni Photo &amp; Video</a>
+<header><a class="brand" href="./">Mayang Visuals</a>
 <nav><a href="./#work">Work</a><a href="video.html">Video</a><a href="contact.html" aria-current="page">Contact</a></nav></header>
 <main>
 <img src="images/169.jpg" alt="A palm tree in the morning light over green fields">
 <section>
-<small>Romadhony Effendi · Vienna, Austria</small>
+<small>Mayang Visuals · Photography &amp; Film · Vienna, Austria</small>
 <h1>Get in touch</h1>
 <p>Tell me a little about your shoot. If you have a date and location in mind, include those too so I can check my availability.</p>
 <a class="method" href="mailto:romadhonyefendi@gmail.com"><span><small>Email</small>romadhonyefendi@gmail.com</span><b aria-hidden="true">↗</b></a>
+<a class="method" href="https://wa.me/4367763166700" target="_blank" rel="noopener noreferrer"><span><small><span class="dot" aria-hidden="true"></span>WhatsApp</small>Chat with Doni</span><b aria-hidden="true">↗</b></a>
 <button id="copy" type="button" aria-live="polite">Copy email address</button>
 <script>
 const copy=document.getElementById('copy');
@@ -73,6 +76,21 @@ copy.onclick=async()=>{
 <div class="visits" role="region" aria-label="Portfolio visitors">
 <div><a href="https://info.flagcounter.com/XHtz" target="_blank" rel="noopener noreferrer">Visitors by country ↗</a>
 <a href="https://s05.flagcounter.com/privacy.html" target="_blank" rel="noopener noreferrer">How Flag Counter counts visits</a></div>
-<a href="https://info.flagcounter.com/XHtz"><img src="https://s05.flagcounter.com/count/XHtz/bg_101010/txt_C5C4C0/border_101010/columns_3/maxflags_6/viewers_0/labels_1/pageviews_1/flags_0/percent_0/" alt="Flag Counter" border="0"></a>
+<button type="button" class="privacyLink" data-privacy="open">Privacy &amp; cookies</button>
+<template id="counterTemplate"><a href="https://info.flagcounter.com/XHtz"><img src="https://s05.flagcounter.com/count/XHtz/bg_101010/txt_C5C4C0/border_101010/columns_3/maxflags_6/viewers_0/labels_1/pageviews_1/flags_0/percent_0/" alt="Flag Counter" border="0"></a></template><div id="stats"></div>
 </div>
+<div id="notice" hidden role="region" aria-label="Cookie choices">
+<strong>Privacy &amp; cookies</strong>
+<p>One cookie remembers your choice. With permission, Flag Counter counts visits by country and Google can load players when you select a film.</p>
+<div class="privacyActions"><button data-privacy="00">Essential only</button><button data-privacy="11">Allow all</button></div>
+<button class="privacyLink" data-privacy="open">Choose settings</button></div>
+<dialog id="preferences" aria-labelledby="prefTitle">
+<button class="privacyLink" onclick="this.closest('dialog').close()">Close</button>
+<strong id="prefTitle">Privacy &amp; cookies</strong>
+<p>Mayang Visuals stores your choices for 180 days in a cookie called mayang_privacy_v1. You can change them here at any time. Our website host receives your IP address to deliver the site.</p>
+<label><input id="statistics" type="checkbox"><span>Visitor statistics<br>Flag Counter receives your IP address to estimate your country and display public totals. <a href="https://s05.flagcounter.com/privacy.html" target="_blank" rel="noreferrer">Flag Counter privacy</a></span></label>
+<label><input id="media" type="checkbox"><span>Embedded films<br>When you open a film, YouTube or Google Drive receives your IP address and may use cookies or device storage. You can also allow one film at a time. <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google privacy</a></span></label>
+<p>WhatsApp opens only when you follow its link. For privacy requests, <a href="mailto:romadhonyefendi@gmail.com">email Doni</a>.</p>
+<div class="privacyActions"><button data-privacy="00">Essential only</button><button data-privacy="save">Save choices</button></div>
+</dialog>
 </body></html>

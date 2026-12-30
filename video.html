@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video — Doni Photo &amp; Video</title>
+<title>Video — Mayang Visuals</title>
 <meta name="description" content="Films by Romadhony Effendi. Mountain journeys, documentary work, client projects and opening sequences from 2021 to 2025.">
 <style>
 *{box-sizing:border-box}
@@ -60,9 +60,11 @@ footer{margin-top:52px}
 .visits div a:first-child{color:#efeeeb;font-size:14px}
 .visits div a:last-child{text-decoration:underline;text-underline-offset:3px}
 </style>
+<link rel="stylesheet" href="privacy.css">
+<script defer src="privacy.js"></script>
 </head>
 <body>
-<header><a class="brand" href="./">Doni Photo &amp; Video</a>
+<header><a class="brand" href="./">Mayang Visuals</a>
 <nav><a href="./#work">Work</a><a href="video.html" aria-current="page">Video</a><a href="contact.html">Contact</a></nav></header>
 <main><h1>Films by Romadhony Effendi</h1>
 <div class="filters" role="group" aria-label="Filter by project type"><button aria-pressed="true">All films</button><button aria-pressed="false">Mountain journeys</button><button aria-pressed="false">Client work</button><button aria-pressed="false">In the field</button><button aria-pressed="false">Opening sequences</button></div>
@@ -153,7 +155,7 @@ footer{margin-top:52px}
 <span class="status">Preview only</span></div></article>
 </div>
 </main>
-<footer><span>14 projects · 2021–2025</span><a href="mailto:romadhonyefendi@gmail.com">romadhonyefendi@gmail.com</a><span>© 2026 Doni</span></footer>
+<footer><span>14 projects · 2021–2025</span><a href="mailto:romadhonyefendi@gmail.com">romadhonyefendi@gmail.com</a><a href="https://wa.me/4367763166700" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><span>© 2026 Mayang Visuals</span></footer>
 <dialog aria-labelledby="name">
 <div class="bar"><strong id="name"></strong><button aria-label="Close player" autofocus>×</button></div>
 <div id="screen"></div>
@@ -187,7 +189,13 @@ function play(index){
  const direct=document.getElementById('direct');
  direct.href=link.href;direct.textContent=link.textContent;
  if(!modal.open)modal.showModal();
- screenBox.replaceChildren(frame);
+ if(window.mayangMediaEnabled?.()){screenBox.replaceChildren(frame);return}
+ const name=url.hostname==='youtu.be'?'YouTube':'Google Drive';
+ const box=document.createElement('div');
+ box.className='mediaChoice';
+ box.innerHTML='<strong>Play with '+name+'?</strong><p>Loading this film shares your IP address with Google and may allow cookies. You can also use the direct link below.</p><button type="button">Allow once and play</button>';
+ box.querySelector('button').onclick=()=>screenBox.replaceChildren(frame);
+ screenBox.replaceChildren(box);
 }
 selectGroup(0);
 document.getElementById('back').onclick=()=>play(active-1);
@@ -202,6 +210,21 @@ modal.onkeydown=e=>{
 </script><div class="visits" role="region" aria-label="Portfolio visitors">
 <div><a href="https://info.flagcounter.com/XHtz" target="_blank" rel="noopener noreferrer">Visitors by country ↗</a>
 <a href="https://s05.flagcounter.com/privacy.html" target="_blank" rel="noopener noreferrer">How Flag Counter counts visits</a></div>
-<a href="https://info.flagcounter.com/XHtz"><img src="https://s05.flagcounter.com/count/XHtz/bg_101010/txt_C5C4C0/border_101010/columns_3/maxflags_6/viewers_0/labels_1/pageviews_1/flags_0/percent_0/" alt="Flag Counter" border="0"></a>
+<button type="button" class="privacyLink" data-privacy="open">Privacy &amp; cookies</button>
+<template id="counterTemplate"><a href="https://info.flagcounter.com/XHtz"><img src="https://s05.flagcounter.com/count/XHtz/bg_101010/txt_C5C4C0/border_101010/columns_3/maxflags_6/viewers_0/labels_1/pageviews_1/flags_0/percent_0/" alt="Flag Counter" border="0"></a></template><div id="stats"></div>
 </div>
+<div id="notice" hidden role="region" aria-label="Cookie choices">
+<strong>Privacy &amp; cookies</strong>
+<p>One cookie remembers your choice. With permission, Flag Counter counts visits by country and Google can load players when you select a film.</p>
+<div class="privacyActions"><button data-privacy="00">Essential only</button><button data-privacy="11">Allow all</button></div>
+<button class="privacyLink" data-privacy="open">Choose settings</button></div>
+<dialog id="preferences" aria-labelledby="prefTitle">
+<button class="privacyLink" onclick="this.closest('dialog').close()">Close</button>
+<strong id="prefTitle">Privacy &amp; cookies</strong>
+<p>Mayang Visuals stores your choices for 180 days in a cookie called mayang_privacy_v1. You can change them here at any time. Our website host receives your IP address to deliver the site.</p>
+<label><input id="statistics" type="checkbox"><span>Visitor statistics<br>Flag Counter receives your IP address to estimate your country and display public totals. <a href="https://s05.flagcounter.com/privacy.html" target="_blank" rel="noreferrer">Flag Counter privacy</a></span></label>
+<label><input id="media" type="checkbox"><span>Embedded films<br>When you open a film, YouTube or Google Drive receives your IP address and may use cookies or device storage. You can also allow one film at a time. <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google privacy</a></span></label>
+<p>WhatsApp opens only when you follow its link. For privacy requests, <a href="mailto:romadhonyefendi@gmail.com">email Doni</a>.</p>
+<div class="privacyActions"><button data-privacy="00">Essential only</button><button data-privacy="save">Save choices</button></div>
+</dialog>
 </body></html>
