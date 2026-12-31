@@ -71,8 +71,39 @@ h1{font-size:clamp(17px,5vw,23px);margin:0}#counter{white-space:nowrap}#counter{
 .visits div a:last-child{text-decoration:underline;text-underline-offset:3px}
 #reviews{border-top:1px solid #333;padding:clamp(28px,4vw,70px) 0;display:grid;grid-template-columns:1fr minmax(0,2fr);align-items:start;gap:24px 0}
 #reviews h2{margin:0}
-#reviewLink{color:#c5c4c0;justify-self:start;align-self:center;padding:12px 0}
-#reviewLink:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+#reviews{scroll-margin-top:70px}
+#reviewLink,.send{border-radius:26px;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:13px 22px;min-height:48px;line-height:1.2}
+#reviewLink{color:inherit;justify-self:end;align-self:center;border:1px solid #666}
+#reviewLink:hover,.send{background:#efeeeb;color:#101010}
+#reviewLink span,.send span{font-size:19px}
+#reviews:has(#reviewDeck:not([hidden])) #reviewLink{justify-self:start}
+#reviewDialog{position:fixed;max-height:92dvh;width:min(510px,94vw);padding:clamp(22px,4vw,36px);color:inherit;background:#191918;border:1px solid #434340;overscroll-behavior:contain}
+#reviewDialog::backdrop{background:#000b;backdrop-filter:blur(6px)}
+#reviewDialog h2{margin:0 36px 26px 0}
+#reviewDialog .dismiss{position:absolute;right:12px;top:12px;width:44px;height:44px;font-size:26px;color:#ccc}
+#clientForm{display:grid;gap:18px}
+#clientForm fieldset,#clientForm legend{padding:0;margin:0;border:0;min-width:0}
+#clientForm input[type=text],#clientForm textarea{width:100%;display:block;font-family:inherit;font-size:16px;line-height:1.45;color:#efeeeb;background:#111;border:1px solid #494946;border-radius:4px;padding:11px 13px;margin-top:8px;resize:vertical}
+#clientForm ::placeholder{color:#999}
+#clientForm .consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#ccc}
+.consent input{width:17px;height:17px;flex-shrink:0;margin:1px 0;accent-color:#efeeeb}
+.rating{display:flex;align-items:center;gap:1px;margin:4px 0 0 -7px}
+.rating label{position:relative;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;font-size:30px;color:#797976}
+.rating input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.rating input:focus-visible+span{outline:2px solid white}
+.rating label:has(input:checked),.rating label:has(~ label input:checked){color:#e6c58e}
+@media(hover:hover){
+.rating:has(label:hover) label{color:#797976}
+.rating:has(label:hover) label:is(:hover,:has(~ label:hover)){color:#e6c58e}
+}
+.rating output{margin-left:8px;color:#bbb;white-space:nowrap}
+.send:hover{background:#e6c58e}
+.send:disabled{opacity:.6;cursor:wait}
+#reviewNote:empty{display:none}
+#mailFallback{text-decoration:underline;text-underline-offset:4px}
+#reviewThanks{font:italic 24px/1.4 Georgia,serif}
+.reviewStars{color:#e6c58e;letter-spacing:3px;margin-bottom:12px}
+@media(max-width:760px){#reviewLink{justify-self:start}}
 #reviewDeck{grid-area:1/2/3/3;min-width:0}
 #quotes{display:grid}
 #quotes figure{grid-area:1/1;margin:0;visibility:hidden;opacity:0;overflow-wrap:anywhere}
@@ -108,7 +139,28 @@ h1{font-size:clamp(17px,5vw,23px);margin:0}#counter{white-space:nowrap}#counter{
 <button id="reviewNext" type="button" aria-label="Next review">→</button>
 </div>
 </div>
-<a id="reviewLink" href="mailto:hello@mayangvisuals.com?subject=Mayang%20Visuals%20review&amp;body=Hi%20Doni%2C%0A%0AMy%20review%3A%20%0A%0AName%20or%20initials%20to%20display%3A%20%0A%0AMay%20you%20publish%20this%20on%20your%20website%3F%20">Leave a review by email ↗</a>
+<button id="reviewLink" type="button" aria-haspopup="dialog">Write a review <span aria-hidden="true">↗</span></button>
+<dialog id="reviewDialog" aria-labelledby="writeTitle">
+<button class="dismiss" type="button" aria-label="Close review form">×</button>
+<h2 id="writeTitle">Write a review</h2>
+<form id="clientForm" method="post">
+<fieldset><legend>How was your experience?</legend>
+<div class="rating"><label><input type="radio" name="stars" value="1" aria-label="1 star" required><span aria-hidden="true">★</span></label>
+<label><input type="radio" name="stars" value="2" aria-label="2 stars" required><span aria-hidden="true">★</span></label>
+<label><input type="radio" name="stars" value="3" aria-label="3 stars" required><span aria-hidden="true">★</span></label>
+<label><input type="radio" name="stars" value="4" aria-label="4 stars" required><span aria-hidden="true">★</span></label>
+<label><input type="radio" name="stars" value="5" aria-label="5 stars" required><span aria-hidden="true">★</span></label>
+<output id="starCount"></output></div></fieldset>
+<label>Name or initials<input name="author" type="text" maxlength="60" required autocomplete="nickname" placeholder="How you’d like to be credited"></label>
+<label>Your review<textarea name="quote" rows="4" maxlength="600" required placeholder="What stood out about working with Doni?"></textarea></label>
+<input name="website" type="text" hidden tabindex="-1" autocomplete="off">
+<label class="consent"><input name="consent" type="checkbox" required>Mayang Visuals may publish my name, rating and review after Doni approves it.</label>
+<button class="send" type="submit">Submit review <span aria-hidden="true">↗</span></button>
+<div id="reviewNote" role="status"></div>
+<a id="mailFallback" hidden href="mailto:hello@mayangvisuals.com">Send by email instead ↗</a>
+</form>
+<p id="reviewThanks" hidden>Thank you for sharing your experience. Doni will read your review before it appears here.</p>
+</dialog>
 </section>
 <footer><span>58 images in 5 series</span><a href="mailto:hello@mayangvisuals.com">hello@mayangvisuals.com</a><a href="https://wa.me/4367763166700" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><span>© 2026 Mayang Visuals</span></footer>
 </main>
@@ -163,7 +215,7 @@ function render(){
 
  if(!s){
  $('home').hidden=false;$('viewer').hidden=true;document.title='Mayang Visuals — Photography & Film · Vienna, Austria';
- scrollTo(0,current?scrollPos:0);current=null;return;
+ if(slug==='reviews'||slug==='write-review') $('reviews').scrollIntoView(); else scrollTo(0,current?scrollPos:0);current=null;return;
  }
  if(!current){scrollPos=scrollY;$('home').hidden=true;$('viewer').hidden=false;scrollTo(0,0)}
  const count=s.ids.length;
@@ -191,19 +243,30 @@ addEventListener('keydown',e=>{if(!current)return;if(e.key==='Escape')location.h
 addEventListener('hashchange',render);render();
 </script>
 <script>
-(() => {
-  // Add approved entries as { quote: "...", author: "..." }.
-  const reviews = [];
+(async () => {
+  if(location.hostname==='donidony.github.io')return;
+  let reviews;
+  try {
+    const response=await fetch('/api/reviews');
+    if(!response.ok)return;
+    reviews=(await response.json()).reviews;
+    if(!Array.isArray(reviews))return;
+  } catch {return}
   if (!reviews.length) return;
   const get = id => document.getElementById(id);
   const deck = get('reviewDeck'), quotes = get('quotes'), toggle = get('rotation');
-  const slides = reviews.map(({quote, author}) => {
+  const slides = reviews.map(({quote, author, stars}) => {
     const figure = document.createElement('figure');
     const message = document.createElement('blockquote');
     const credit = document.createElement('figcaption');
     message.textContent = '“' + quote + '”';
     credit.textContent = author;
-    figure.append(message, credit);
+    const rating = document.createElement('div');
+    rating.className = 'reviewStars';
+    rating.setAttribute('role','img');
+    rating.setAttribute('aria-label',stars+' out of 5 stars');
+    rating.textContent = '★'.repeat(stars) + '☆'.repeat(5-stars);
+    figure.append(rating, message, credit);
     quotes.append(figure);
     return figure;
   });
@@ -217,13 +280,14 @@ addEventListener('hashchange',render);render();
   }
   deck.hidden = false;
   show(0);
+  if(location.hash==='#reviews')get('reviews').scrollIntoView();
   if (slides.length === 1) return;
   get('reviewNav').hidden = false;
   function schedule() {
     clearTimeout(timer);
     toggle.textContent = playing ? 'Pause' : 'Play';
     quotes.setAttribute('aria-live', playing ? 'off' : 'polite');
-    if (!playing || !visible || document.hidden || hovering || get('home').hidden) return;
+    if (get("reviewDialog").open || !playing || !visible || document.hidden || hovering || get('home').hidden) return;
     const duration = Math.max(8000, reviews[index].quote.trim().split(/\s+/).length * 350 + 1500);
     timer = setTimeout(() => { show(1); schedule(); }, duration);
   }
@@ -239,11 +303,57 @@ addEventListener('hashchange',render);render();
   quotes.onmouseleave = () => { hovering = false; schedule(); };
   motion.addEventListener('change', () => { if (motion.matches) { playing = false; schedule(); } });
   document.addEventListener('visibilitychange', schedule);
+  get('reviewDialog').addEventListener('close',schedule);
+  get('reviewLink').addEventListener('click',schedule);
   schedule();
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     schedule();
   }).observe(deck);
+})();
+</script>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const dialog=get('reviewDialog'), form=get('clientForm'), note=get('reviewNote');
+  const fallback=get('mailFallback'), send=form.querySelector('.send');
+  const legacy=location.hostname==='donidony.github.io';
+  get('reviewLink').onclick=()=>{
+    if(legacy){location.href='https://www.mayangvisuals.com/#write-review';return}
+    dialog.showModal();
+  };
+  dialog.querySelector('.dismiss').onclick=()=>dialog.close();
+  form.onchange=()=>{get('starCount').textContent=form.elements.stars.value ? form.elements.stars.value+' / 5' : ''};
+  form.oninput=()=>{fallback.hidden=true;note.textContent=''};
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    if(send.disabled)return;
+    const fields=new FormData(form);
+    const author=fields.get('author').trim(), quote=fields.get('quote').trim(), stars=Number(fields.get('stars'));
+    if(!author || !quote || /https?:\/\/|www\./i.test(author+quote)){
+      note.textContent='Please add your name and review, without links.';
+      return;
+    }
+    send.disabled=true;
+    note.textContent='Sending…';
+    fallback.hidden=true;
+    try {
+      const response=await fetch('/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({author,quote,stars,consent:fields.has('consent'),website:fields.get('website')}),
+        signal:AbortSignal.timeout(15000)});
+      if(!response.ok || !(await response.json()).received)throw Error();
+      form.reset();
+      form.hidden=true;
+      get('writeTitle').textContent='Review received';
+      get('reviewThanks').hidden=false;
+      dialog.querySelector('.dismiss').focus();
+    } catch {
+      note.textContent='We couldn’t confirm delivery. Try again or send your review by email.';
+      fallback.href='mailto:hello@mayangvisuals.com?subject=Review&body='+encodeURIComponent(author+' · '+stars+'/5\n\n'+quote+'\n\nI agree to publication on Mayang Visuals.');
+      fallback.hidden=false;
+    } finally {send.disabled=false}
+  };
+  if(location.hash==='#write-review' && !legacy)dialog.showModal();
 })();
 </script>
 <div class="visits" role="region" aria-label="Portfolio visitors">
