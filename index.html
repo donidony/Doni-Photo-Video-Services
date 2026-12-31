@@ -69,6 +69,23 @@ h1{font-size:clamp(17px,5vw,23px);margin:0}#counter{white-space:nowrap}#counter{
 .visits div{display:grid;gap:5px}
 .visits div a:first-child{color:#efeeeb;font-size:14px}
 .visits div a:last-child{text-decoration:underline;text-underline-offset:3px}
+#reviews{border-top:1px solid #333;padding:clamp(28px,4vw,70px) 0;display:grid;grid-template-columns:1fr minmax(0,2fr);align-items:start;gap:24px 0}
+#reviews h2{margin:0}
+#reviewLink{color:#c5c4c0;justify-self:start;align-self:center;padding:12px 0}
+#reviewLink:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+#reviewDeck{grid-area:1/2/3/3;min-width:0}
+#quotes{display:grid}
+#quotes figure{grid-area:1/1;margin:0;visibility:hidden;opacity:0;overflow-wrap:anywhere}
+#quotes figure[aria-hidden="false"]{visibility:visible;opacity:1;transition:opacity .55s}
+#quotes blockquote{margin:0;max-width:42ch;font:italic clamp(24px,2.4vw,46px)/1.28 Georgia,serif;letter-spacing:-.025em}
+#quotes figcaption{margin-top:20px;color:#c5c4c0}
+#reviewNav{display:flex;align-items:center;gap:8px;margin-top:24px;font-variant-numeric:tabular-nums;color:#bbb}
+#reviewNav button{min-width:44px;height:44px;border:1px solid #555;border-radius:50%;font-size:21px;color:#efeeeb}
+#reviewNav button:hover{border-color:currentColor}
+#reviewNav #rotation{border:none;font-size:14px;margin-right:auto;text-align:left}
+#reviewPosition{margin-right:8px}
+@media(max-width:760px){#reviews{grid-template-columns:minmax(0,1fr)}#reviewDeck{grid-area:auto}}
+@media(prefers-reduced-motion:reduce){#quotes figure[aria-hidden="false"]{transition:none}}
 </style>
 
 <link rel="stylesheet" href="privacy.css">
@@ -80,6 +97,19 @@ h1{font-size:clamp(17px,5vw,23px);margin:0}#counter{white-space:nowrap}#counter{
 <main id="home">
 <div id="grid"></div>
 <section class="series"><h2>Series</h2><div id="list"></div></section>
+<section id="reviews" aria-labelledby="reviewTitle">
+<h2 id="reviewTitle">Client reviews</h2>
+<div id="reviewDeck" hidden>
+<div id="quotes" aria-live="off"></div>
+<div id="reviewNav" hidden>
+<button id="rotation" type="button">Pause</button>
+<span id="reviewPosition"></span>
+<button id="reviewBack" type="button" aria-label="Previous review">←</button>
+<button id="reviewNext" type="button" aria-label="Next review">→</button>
+</div>
+</div>
+<a id="reviewLink" href="mailto:hello@mayangvisuals.com?subject=Mayang%20Visuals%20review&amp;body=Hi%20Doni%2C%0A%0AMy%20review%3A%20%0A%0AName%20or%20initials%20to%20display%3A%20%0A%0AMay%20you%20publish%20this%20on%20your%20website%3F%20">Leave a review by email ↗</a>
+</section>
 <footer><span>58 images in 5 series</span><a href="mailto:hello@mayangvisuals.com">hello@mayangvisuals.com</a><a href="https://wa.me/4367763166700" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><span>© 2026 Mayang Visuals</span></footer>
 </main>
 <main id="viewer" class="viewer" hidden>
@@ -159,6 +189,62 @@ $('frame').ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
 $('frame').ontouchend=e=>{const t=e.changedTouches[0],d=x-t.clientX;if(Math.abs(d)>Math.max(45,Math.abs(y-t.clientY))){e.preventDefault();step(Math.sign(d))}};
 addEventListener('keydown',e=>{if(!current)return;if(e.key==='Escape')location.hash='work';if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 addEventListener('hashchange',render);render();
+</script>
+<script>
+(() => {
+  // Add approved entries as { quote: "...", author: "..." }.
+  const reviews = [];
+  if (!reviews.length) return;
+  const get = id => document.getElementById(id);
+  const deck = get('reviewDeck'), quotes = get('quotes'), toggle = get('rotation');
+  const slides = reviews.map(({quote, author}) => {
+    const figure = document.createElement('figure');
+    const message = document.createElement('blockquote');
+    const credit = document.createElement('figcaption');
+    message.textContent = '“' + quote + '”';
+    credit.textContent = author;
+    figure.append(message, credit);
+    quotes.append(figure);
+    return figure;
+  });
+  let index = 0, timer, visible = false, hovering = false;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !motion.matches;
+  function show(step) {
+    index = (index + step + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== index)));
+    get('reviewPosition').textContent = (index + 1) + ' / ' + slides.length;
+  }
+  deck.hidden = false;
+  show(0);
+  if (slides.length === 1) return;
+  get('reviewNav').hidden = false;
+  function schedule() {
+    clearTimeout(timer);
+    toggle.textContent = playing ? 'Pause' : 'Play';
+    quotes.setAttribute('aria-live', playing ? 'off' : 'polite');
+    if (!playing || !visible || document.hidden || hovering || get('home').hidden) return;
+    const duration = Math.max(8000, reviews[index].quote.trim().split(/\s+/).length * 350 + 1500);
+    timer = setTimeout(() => { show(1); schedule(); }, duration);
+  }
+  function manual(step) {
+    playing = false;
+    schedule();
+    show(step);
+  }
+  toggle.onclick = () => { playing = !playing; schedule(); };
+  get('reviewBack').onclick = () => manual(-1);
+  get('reviewNext').onclick = () => manual(1);
+  quotes.onmouseenter = () => { hovering = true; schedule(); };
+  quotes.onmouseleave = () => { hovering = false; schedule(); };
+  motion.addEventListener('change', () => { if (motion.matches) { playing = false; schedule(); } });
+  document.addEventListener('visibilitychange', schedule);
+  schedule();
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(deck);
+})();
 </script>
 <div class="visits" role="region" aria-label="Portfolio visitors">
 <div><a href="https://info.flagcounter.com/XHtz" target="_blank" rel="noopener noreferrer">Visitors by country ↗</a>
