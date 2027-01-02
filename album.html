@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Album Studio · Mayang Visuals</title>
+<style id="book">
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.paper{background:#f7f5ef;color:#242521;overflow-wrap:anywhere;min-height:100vh}
+.ink{background:#191a19;color:#eeeae1}
+.cover{text-align:center;padding:5vw 5vw 3vw}
+.cover small,.label{font-size:11px;text-transform:uppercase;letter-spacing:.18em}
+.cover h1{font:normal clamp(38px,6vw,104px)/1.07 Georgia,serif;letter-spacing:-.05em;margin:.4em 0 .25em}
+.cover p{white-space:pre-wrap;max-width:48ch;margin:1em auto 2em}
+.paper img{display:block;width:100%;object-fit:contain;max-height:88vh}
+.cover img{max-height:68vh}
+.spreads{display:grid;align-items:center;gap:4vw;padding:3vw 5vw}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+figure{margin:0;break-inside:avoid}
+figcaption{text-align:center;font:italic 17px/1.5 Georgia,serif;margin:12px auto}
+.paper footer{text-align:center;padding:3em 0}
+@media(max-width:620px){.pair{grid-template-columns:1fr}.cover{padding-top:48px}.spreads{gap:28px}}
+@media print{@page{margin:12mm}body,.paper,.ink{color:black;background:white;min-height:0}.cover{padding:0;break-after:page}.cover:last-child{break-after:auto}.spreads{display:block;padding:0}.paper figure{break-before:page}.paper img{max-height:78vh}.cover img{max-height:56vh}.paper footer{display:none}.paper h1{font-size:34pt}}
+</style>
+<style>
+body{background:#171918;color:#f6f3eb}header,.bar,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}header{padding:18px 4vw;border-bottom:1px solid #393a37}
+a{color:inherit;text-underline-offset:5px}header strong{font:23px Georgia;letter-spacing:-.05em}
+button,.pick{font:inherit;border:1px solid #555751;border-radius:6px;color:inherit;background:transparent;padding:10px 15px;cursor:pointer}
+button:hover,.pick:hover{border-color:white}.accent,.pick{background:#e2c6a0;color:#242019;border-color:transparent}
+button:disabled{opacity:.45;cursor:default}
+#edit{display:grid;grid-template-columns:minmax(265px,300px) 1fr;gap:4vw;padding:4vw}
+aside h1{font:42px/1 Georgia;letter-spacing:-.045em;margin:12px 0 24px}
+aside label{display:block;margin:16px 0;color:#d4d3cd}
+input,textarea,select{display:block;background:#222422;border:1px solid #494b48;border-radius:5px;color:white;line-height:1.4;font-family:inherit;font-size:16px;padding:11px;width:100%;margin-top:5px}
+textarea{resize:vertical}aside p,#notice{color:#bcbdb6;font-size:14px}
+#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(215px,100%),1fr));gap:18px}
+.card{background:#232523;padding:10px;border-radius:8px;min-width:0}
+.card img{width:100%;height:210px;object-fit:contain;background:#151615}
+.card button{padding:9px 7px;font-size:13px;margin:6px 3px 0 0}
+.card b{display:block;font-weight:400;padding:4px;color:#e2c6a0}
+#empty{text-align:center;padding:12vh 14px;border:1px dashed #64665c;border-radius:8px;font:26px Georgia;color:#dbd8cb}
+#toolbar{background:#171918;position:sticky;top:0;padding:12px 4vw}
+[hidden]{display:none!important}
+@media(max-width:760px){#edit{display:block;padding:6vw}aside{margin-bottom:32px}header strong{font-size:19px}}
+@media print{header,#edit,#toolbar{display:none!important}}
+</style></head>
+<body><header><strong>Mayang Visuals</strong><a href="/admin">Studio admin</a></header>
+<main id="edit"><aside><div class="label">Private workspace</div><h1>Album Studio</h1>
+<label>Album title<input id="name" maxlength="70" placeholder="A day in Vienna"></label>
+<label>Client or dedication<textarea id="note" rows="3" maxlength="220" placeholder="For Anna & Leo"></textarea></label>
+<label>Palette<select id="theme"><option value="">Warm ivory</option><option value="ink">Charcoal</option></select></label>
+<label>Gallery layout<select id="layout"><option value="pair">Paired photographs</option><option value="">Single photographs</option></select></label>
+<p>Photos stay in this tab. Closing or refreshing clears the draft. Export before leaving.</p>
+<p>Use HTML for an offline gallery. For PDF, choose Print and Save as PDF. Print uses white pages with one photo per page.</p>
+</aside><section><div class="bar"><button class="pick" id="pick">Add photos</button><input type="file" id="files" multiple hidden accept="image/jpeg,image/png,image/webp"><button id="preview" disabled>Preview &amp; export</button></div>
+<p role="status" id="notice">Choose JPEG, PNG or WebP. Up to 60 photos, resized to 2048 px for sharing.</p>
+<div id="empty">Your first photograph sets the tone.</div><div id="tiles"></div></section></main>
+<div id="toolbar" class="actions" hidden><button id="back">Edit album</button><button id="save" class="accent">Download HTML</button><button id="print">Print / Save PDF</button></div>
+<div id="view" hidden></div>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),photos=[];
+const make=(tag,text='')=>{const n=document.createElement(tag);n.textContent=text;return n};
+let cover,busy=false;
+function draw(msg=''){
+ el('tiles').replaceChildren();el('empty').hidden=!!photos.length;
+ el('preview').disabled=busy||!photos.length;el('pick').disabled=busy;
+ el('notice').textContent=msg||photos.length+' / 60 photos · '+(photos.reduce((s,p)=>s+p.src.length,0)/1048576).toFixed(1)+' MB HTML';
+ photos.forEach((p,i)=>{
+ const box=make('div');box.className='card';
+ const img=make('img');img.src=p.src;img.alt='Photo '+(i+1);
+ const cap=make('input');cap.placeholder='Optional caption';cap.setAttribute('aria-label','Caption '+(i+1));cap.maxLength=120;cap.value=p.caption;cap.oninput=()=>p.caption=cap.value;
+ box.append(img,make('b',String(i+1).padStart(2,'0')+(cover===p?'  /  Cover':'')),cap);
+ function action(label,fn,off=false){const b=make('button',label);b.disabled=busy||off;b.onclick=()=>{fn();draw()};box.append(b)}
+ function move(to){photos.splice(i,1);photos.splice(to,0,p)}
+ action('Earlier',()=>move(i-1),!i);action('Later',()=>move(i+1),i===photos.length-1);
+ action('Cover',()=>cover=p,cover===p);action('Remove',()=>{photos.splice(i,1);if(cover===p)cover=photos[0]});
+ el('tiles').append(box)
+ })
+}
+el('pick').onclick=()=>el('files').click();
+el('files').onchange=async e=>{
+ const list=Array.from(e.target.files);e.target.value='';if(!list.length||busy)return;
+ busy=true;draw('Preparing photos…');let skipped=0;
+ try{for(const f of list){
+ if(photos.length>=60||!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>50000000){skipped++;continue}
+ const url=URL.createObjectURL(f);
+ try{const im=new Image();im.src=url;await im.decode();
+ const c=make('canvas'),k=Math.min(1,2048/Math.max(im.width,im.height));
+ c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+ const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);
+ const src=c.toDataURL('image/jpeg',.88);c.width=c.height=0;
+ if(!src.startsWith('data:image/jpeg;base64,')||photos.some(p=>p.src===src)){skipped++;continue}
+ const p={src,caption:''};photos.push(p);if(!cover)cover=p;
+ el('notice').textContent=photos.length+' photos ready…'
+ }catch{skipped++}finally{URL.revokeObjectURL(url)}
+ }}finally{busy=false;draw(skipped?photos.length+' ready. Skipped '+skipped+' duplicate, unsupported or oversized files, or files beyond 60.':'')}
+};
+function figure(p){
+ const fig=make('figure'),im=make('img');im.src=p.src;im.alt=p.caption||'Photograph '+(photos.indexOf(p)+1);fig.append(im);if(p.caption)fig.append(make('figcaption',p.caption));return fig
+}
+el('preview').onclick=()=>{
+ const book=make('main');book.className='paper '+el('theme').value;
+ const top=make('div');top.className='cover';top.append(make('small','Mayang Visuals'),make('h1',el('name').value.trim()||'Photographs'),make('p',el('note').value),figure(cover));book.append(top);
+ if(photos.length>1){const spread=make('div');spread.className='spreads '+el('layout').value;photos.filter(p=>p!==cover).forEach(p=>spread.append(figure(p)));book.append(spread,make('footer','Photography by Doni  ·  Mayang Visuals'))}
+ el('view').replaceChildren(book);el('edit').hidden=true;el('toolbar').hidden=el('view').hidden=false;scrollTo(0,0)
+};
+el('back').onclick=()=>{el('view').replaceChildren();el('view').hidden=el('toolbar').hidden=true;el('edit').hidden=false;scrollTo(0,0)};
+el('print').onclick=()=>window.print();
+el('save').onclick=()=>{
+ const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mayang Visuals · Photographs</title>'+el('book').outerHTML+'</head><body>'+el('view').innerHTML+'</body></html>';
+ const a=make('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=(el('name').value.trim().replace(/[^a-z0-9-]+/gi,'-')||'Mayang-Visuals')+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+};
+window.addEventListener('beforeunload',e=>{if(photos.length){e.preventDefault();e.returnValue=''}});
+</script></body></html>
