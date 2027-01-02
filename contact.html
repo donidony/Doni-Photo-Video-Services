@@ -45,6 +45,15 @@ h1{margin:10px 0 16px}p{margin-bottom:25px}
 .visits div a:last-child{text-decoration:underline;text-underline-offset:3px}
 #copy{font:inherit;cursor:pointer;background:transparent;color:#c1c1c1;border:0;padding:14px 0;text-decoration:underline;text-underline-offset:4px}
 #copy:hover{color:white}
+
+header{border-bottom:1px solid #ffffff20}
+header .brand{font:normal clamp(17px,1.55vw,24px) Georgia,serif;letter-spacing:-.04em}
+header nav a{padding:10px 0;letter-spacing:.01em}
+header nav a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+header nav a:not([aria-current]){color:#bab9b6}
+header nav a:hover{color:white}
+@media(max-width:420px){header nav{gap:13px;font-size:12px}}
+
 </style>
 
 <link rel="stylesheet" href="privacy.css">
@@ -59,8 +68,8 @@ h1{margin:10px 0 16px}p{margin-bottom:25px}
 <small>Doni · Photographer in Vienna, Austria</small>
 <h1>Get in touch</h1>
 <p>Tell me a little about your shoot. If you have a date and location in mind, include those too so I can check my availability.</p>
-<a class="method" href="mailto:hello@mayangvisuals.com"><span><small>Email</small>hello@mayangvisuals.com</span><b aria-hidden="true">↗</b></a>
-<a class="method" href="https://wa.me/4367763166700" target="_blank" rel="noopener noreferrer"><span><small><span class="dot" aria-hidden="true"></span>WhatsApp</small>Chat with Doni</span><b aria-hidden="true">↗</b></a>
+<a class="method" href="mailto:hello@mayangvisuals.com"><span><small>Email</small>hello@mayangvisuals.com</span></a>
+<a class="method" href="https://wa.me/4367763166700" target="_blank" rel="noopener noreferrer"><span><small><span class="dot" aria-hidden="true"></span>WhatsApp</small>Chat with Doni</span></a>
 <button id="copy" type="button" aria-live="polite">Copy email address</button>
 <script>
 const copy=document.getElementById('copy');
@@ -74,7 +83,7 @@ copy.onclick=async()=>{
 </script>
 </section></main>
 <div class="visits" role="region" aria-label="Portfolio visitors">
-<div><a href="https://info.flagcounter.com/XHtz" target="_blank" rel="noopener noreferrer">Visitors by country ↗</a>
+<div><a href="https://info.flagcounter.com/XHtz" target="_blank" rel="noopener noreferrer">Visitors by country</a>
 <a href="https://s05.flagcounter.com/privacy.html" target="_blank" rel="noopener noreferrer">How Flag Counter counts visits</a></div>
 <button type="button" class="privacyLink" data-privacy="open">Privacy &amp; cookies</button>
 <template id="counterTemplate"><a href="https://info.flagcounter.com/XHtz"><img src="https://s05.flagcounter.com/count/XHtz/bg_101010/txt_C5C4C0/border_101010/columns_3/maxflags_6/viewers_0/labels_1/pageviews_1/flags_0/percent_0/" alt="Flag Counter" border="0"></a></template><div id="stats"></div>
