@@ -117,6 +117,23 @@ h1{font-size:clamp(17px,5vw,23px);margin:0}#counter{white-space:nowrap}#counter{
 #reviewPosition{margin-right:8px}
 @media(max-width:760px){#reviews{grid-template-columns:minmax(0,1fr)}#reviewDeck{grid-area:auto}}
 @media(prefers-reduced-motion:reduce){#quotes figure[aria-hidden="false"]{transition:none}}
+
+header{border-bottom:1px solid #ffffff20}
+header .brand{font:normal clamp(17px,1.55vw,24px) Georgia,serif;letter-spacing:-.04em}
+header nav a{padding:10px 0;letter-spacing:.01em}
+header nav a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+header nav a:not([aria-current]){color:#bab9b6}
+header nav a:hover{color:white}
+@media(max-width:420px){header nav{gap:13px;font-size:12px}}
+#home .intro{display:flex;align-items:baseline;gap:16px;margin:clamp(30px,4vw,70px) 0;font:normal clamp(40px,5vw,84px)/1 Georgia,serif;letter-spacing:-.05em}
+.intro span{font:400 clamp(15px,1.35vw,22px)/1.4 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.02em;color:#c0bfba}
+.collection{padding:32px 0 14px;border-top:1px solid #ffffff20}
+.collection:first-child{padding-top:18px}
+.collection small{font-variant-numeric:tabular-nums}
+.controls button,#reviewNav button{font-size:14px}
+#reviewNav button{border:0}
+.line{justify-content:flex-start}
+@media(max-width:550px){#home .intro{flex-direction:column;gap:9px}.collection{padding:20px 0 10px}.collection small{font-size:12px}}
 </style>
 
 <link rel="stylesheet" href="privacy.css">
@@ -124,9 +141,9 @@ h1{font-size:clamp(17px,5vw,23px);margin:0}#counter{white-space:nowrap}#counter{
 </head>
 <body>
 <header><a class="brand" href="#work">Mayang Visuals</a>
-<nav><a href="#work">Work</a><a href="video.html">Video</a><a href="contact.html">Contact</a></nav></header>
+<nav><a aria-current="page" href="#work">Work</a><a href="video.html">Video</a><a href="contact.html">Contact</a></nav></header>
 <main id="home">
-<h1 style="font-size:clamp(20px,2.1vw,36px);margin:clamp(18px,3vw,48px) 0;letter-spacing:-.04em">Doni <span style="color:#aaa9a5">— Photographer in Vienna, Austria</span></h1>
+<h1 class="intro">Doni <span>Photographer in Vienna, Austria</span></h1>
 <div id="grid"></div>
 <section class="series"><h2>Series</h2><div id="list"></div></section>
 <section id="reviews" aria-labelledby="reviewTitle">
@@ -136,11 +153,11 @@ h1{font-size:clamp(17px,5vw,23px);margin:0}#counter{white-space:nowrap}#counter{
 <div id="reviewNav" hidden>
 <button id="rotation" type="button">Pause</button>
 <span id="reviewPosition"></span>
-<button id="reviewBack" type="button" aria-label="Previous review">←</button>
-<button id="reviewNext" type="button" aria-label="Next review">→</button>
+<button id="reviewBack" type="button" aria-label="Previous review">Prev</button>
+<button id="reviewNext" type="button" aria-label="Next review">Next</button>
 </div>
 </div>
-<button id="reviewLink" type="button" aria-haspopup="dialog">Write a review <span aria-hidden="true">↗</span></button>
+<button id="reviewLink" type="button" aria-haspopup="dialog">Write a review</button>
 <dialog id="reviewDialog" aria-labelledby="writeTitle">
 <button class="dismiss" type="button" aria-label="Close review form">×</button>
 <h2 id="writeTitle">Write a review</h2>
@@ -156,18 +173,18 @@ h1{font-size:clamp(17px,5vw,23px);margin:0}#counter{white-space:nowrap}#counter{
 <label>Your review<textarea name="quote" rows="4" maxlength="600" required placeholder="What stood out about working with Doni?"></textarea></label>
 <input name="website" type="text" hidden tabindex="-1" autocomplete="off">
 <label class="consent"><input name="consent" type="checkbox" required>Mayang Visuals may publish my name, rating and review after Doni approves it.</label>
-<button class="send" type="submit">Submit review <span aria-hidden="true">↗</span></button>
+<button class="send" type="submit">Submit review</button>
 <div id="reviewNote" role="status"></div>
-<a id="mailFallback" hidden href="mailto:hello@mayangvisuals.com">Send by email instead ↗</a>
+<a id="mailFallback" hidden href="mailto:hello@mayangvisuals.com">Send by email instead</a>
 </form>
 <p id="reviewThanks" hidden>Thank you for sharing your experience. Doni will read your review before it appears here.</p>
 </dialog>
 </section>
-<footer><span>58 images in 5 series</span><a href="mailto:hello@mayangvisuals.com">hello@mayangvisuals.com</a><a href="https://wa.me/4367763166700" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><span>© 2026 Mayang Visuals</span></footer>
+<footer><span>58 images in 5 series</span><a href="mailto:hello@mayangvisuals.com">hello@mayangvisuals.com</a><a href="https://wa.me/4367763166700" target="_blank" rel="noopener noreferrer">WhatsApp</a><span>© 2026 Mayang Visuals</span></footer>
 </main>
 <main id="viewer" class="viewer" hidden>
 <aside><span class="dim" id="number"></span><h1 id="title"></h1><div id="counter" aria-live="polite"></div><div class="numbers" id="numbers"></div><a class="dim" href="#work">Overview</a></aside>
-<div class="stage"><img id="frame" alt=""><div class="controls"><button aria-label="Previous image" id="prev">←</button><a id="nextSeries"></a><button aria-label="Next image" id="next">→</button></div></div>
+<div class="stage"><img id="frame" alt=""><div class="controls"><button aria-label="Previous image" id="prev">Prev</button><a id="nextSeries"></a><button aria-label="Next image" id="next">Next</button></div></div>
 </main>
 <script>
 const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
@@ -192,7 +209,7 @@ sets.forEach((s,j)=>{
  const heading=document.createElement('a');
  heading.href=link(s);
  heading.className='collection';
- heading.innerHTML='<span>'+pad(j+1)+'　'+s.name+'</span><small>'+s.ids.length+' images ↗</small>';
+ heading.innerHTML='<span>'+pad(j+1)+'　'+s.name+'</span><small>'+s.ids.length+' images</small>';
  const row=document.createElement('div');
  row.className='grid '+s.slug;
  $('grid').append(heading);
@@ -206,7 +223,7 @@ sets.forEach((s,j)=>{
    a.innerHTML='<img '+(j>1?'loading="lazy" ':'')+'src="covers/'+id+'.jpg" alt="'+(captions[id]||s.name+' — '+pad(i+1))+'">';
    row.append(a);
  });
- $('list').insertAdjacentHTML('beforeend','<a class="line" href="'+link(s)+'"><small>'+pad(j+1)+'</small>'+s.name+'<span>↗</span></a>');
+ $('list').insertAdjacentHTML('beforeend','<a class="line" href="'+link(s)+'"><small>'+pad(j+1)+'</small>'+s.name+'</a>');
 });
 let current,index,scrollPos=0;
 history.scrollRestoration='manual';
@@ -225,7 +242,7 @@ function render(){
  $('title').textContent=s.name;document.title=s.name+' — Mayang Visuals';
  $('number').textContent=pad(j+1);
  $('numbers').innerHTML=s.ids.map((_,k)=>'<a href="'+link(s,k)+'">'+pad(k+1)+'</a>').join('');
- const next=sets[(j+1)%sets.length];$('nextSeries').href=link(next);$('nextSeries').textContent=next.name+' ↗';
+ const next=sets[(j+1)%sets.length];$('nextSeries').href=link(next);$('nextSeries').textContent=next.name+'';
  }
  current=s;
  [...$('numbers').children].forEach((a,k)=>k===index?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
@@ -358,7 +375,7 @@ addEventListener('hashchange',render);render();
 })();
 </script>
 <div class="visits" role="region" aria-label="Portfolio visitors">
-<div><a href="https://info.flagcounter.com/XHtz" target="_blank" rel="noopener noreferrer">Visitors by country ↗</a>
+<div><a href="https://info.flagcounter.com/XHtz" target="_blank" rel="noopener noreferrer">Visitors by country</a>
 <a href="https://s05.flagcounter.com/privacy.html" target="_blank" rel="noopener noreferrer">How Flag Counter counts visits</a></div>
 <button type="button" class="privacyLink" data-privacy="open">Privacy &amp; cookies</button>
 <template id="counterTemplate"><a href="https://info.flagcounter.com/XHtz"><img src="https://s05.flagcounter.com/count/XHtz/bg_101010/txt_C5C4C0/border_101010/columns_3/maxflags_6/viewers_0/labels_1/pageviews_1/flags_0/percent_0/" alt="Flag Counter" border="0"></a></template><div id="stats"></div>
