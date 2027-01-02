@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mayang Visuals — Photography &amp; Film · Vienna, Austria</title>
-<meta name="description" content="Photography and film by Doni. Explore portraits, landscapes, Ocean Kolektiv at The Yoga Barn in Ubud, product photography and film stills.">
+<title>Mayang Visuals — Photographer in Vienna, Austria</title>
+<meta name="description" content="Doni is a photographer based in Vienna, Austria. Explore portraits, landscapes, product photography and video stills from Mayang Visuals.">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--gap:clamp(5px,.65vw,12px);--muted:#999;--pad:2vw}
@@ -126,6 +126,7 @@ h1{font-size:clamp(17px,5vw,23px);margin:0}#counter{white-space:nowrap}#counter{
 <header><a class="brand" href="#work">Mayang Visuals</a>
 <nav><a href="#work">Work</a><a href="video.html">Video</a><a href="contact.html">Contact</a></nav></header>
 <main id="home">
+<h1 style="font-size:clamp(20px,2.1vw,36px);margin:clamp(18px,3vw,48px) 0;letter-spacing:-.04em">Doni <span style="color:#aaa9a5">— Photographer in Vienna, Austria</span></h1>
 <div id="grid"></div>
 <section class="series"><h2>Series</h2><div id="list"></div></section>
 <section id="reviews" aria-labelledby="reviewTitle">
@@ -214,7 +215,7 @@ function render(){
  const j=sets.findIndex(s=>s.slug===slug),s=sets[j];
 
  if(!s){
- $('home').hidden=false;$('viewer').hidden=true;document.title='Mayang Visuals — Photography & Film · Vienna, Austria';
+ $('home').hidden=false;$('viewer').hidden=true;document.title='Mayang Visuals — Photographer in Vienna, Austria';
  if(slug==='reviews'||slug==='write-review') $('reviews').scrollIntoView(); else scrollTo(0,current?scrollPos:0);current=null;return;
  }
  if(!current){scrollPos=scrollY;$('home').hidden=true;$('viewer').hidden=false;scrollTo(0,0)}
